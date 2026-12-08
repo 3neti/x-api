@@ -45,7 +45,8 @@ final readonly class ImportLegacyRegistry
             foreach ($machines as $row) {
                 $machineMap[$row->id] = $this->target->table('x_api_machines')->insertGetId([
                     'merchant_id' => $merchantMap[$row->organization_id], 'device_no' => $row->device_no, 'environment' => $row->environment,
-                    'name' => $row->name, 'status' => $row->status, 'partner_client_id' => $row->x_change_partner_api_client_id,
+                    'name' => $row->name, 'status' => $row->status, 'partner_client_id' => null,
+                    'legacy_partner_client_id' => $row->x_change_partner_api_client_id,
                     'firmware_version' => $row->firmware_version, 'location' => $row->location, 'last_seen_at' => $row->last_seen_at,
                     'created_at' => $row->created_at, 'updated_at' => $row->updated_at,
                 ]);

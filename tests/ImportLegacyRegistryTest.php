@@ -20,7 +20,7 @@ final class ImportLegacyRegistryTest extends TestCase
             'create table machines (id integer primary key, organization_id integer, device_no text, environment text, name text, status text, x_change_partner_api_client_id text, firmware_version text, location text, last_seen_at text, created_at text, updated_at text)',
             'create table products (id integer primary key, machine_id integer, product_id text, name text, amount_centavos integer, is_active integer, created_at text, updated_at text)',
             'create table x_api_merchants (id integer primary key, name text, merchant_number text, created_at text, updated_at text)',
-            'create table x_api_machines (id integer primary key, merchant_id integer, device_no text, environment text, name text, status text, partner_client_id text, firmware_version text, location text, last_seen_at text, created_at text, updated_at text)',
+            'create table x_api_machines (id integer primary key, merchant_id integer, device_no text, environment text, name text, status text, partner_client_id text, legacy_partner_client_id text, firmware_version text, location text, last_seen_at text, created_at text, updated_at text)',
             'create table x_api_products (id integer primary key, machine_id integer, product_id text, name text, amount_minor integer, is_active integer, created_at text, updated_at text)',
         ];
         foreach ($schemas as $schema) {
@@ -34,7 +34,8 @@ final class ImportLegacyRegistryTest extends TestCase
         self::assertSame(0, $db->table('x_api_machines')->count());
         $import->import($db, false);
         self::assertSame(1, $db->table('machines')->count());
-        self::assertSame('42', $db->table('x_api_machines')->value('partner_client_id'));
+        self::assertNull($db->table('x_api_machines')->value('partner_client_id'));
+        self::assertSame('42', $db->table('x_api_machines')->value('legacy_partner_client_id'));
         self::assertSame(12500, $db->table('x_api_products')->value('amount_minor'));
         $this->expectException(DomainException::class);
         $import->import($db, false);
