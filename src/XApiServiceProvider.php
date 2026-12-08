@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LBHurtado\XApi;
 
 use Illuminate\Support\ServiceProvider;
+use LBHurtado\XApi\Console\ImportLegacyRegistryCommand;
 use LBHurtado\XApi\Contracts\MachineRegistry;
 use LBHurtado\XApi\Registry\DatabaseMachineRegistry;
 
@@ -20,6 +21,9 @@ final class XApiServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        if ($this->app->runningInConsole()) {
+            $this->commands([ImportLegacyRegistryCommand::class]);
+        }
         $this->publishes([__DIR__.'/../config/x-api.php' => config_path('x-api.php')], 'x-api-config');
     }
 }

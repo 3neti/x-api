@@ -13,6 +13,12 @@ final readonly class ConnectionResolver
 
     public function driver(?string $connection = null): Driver
     {
+        return $this->registry->get($this->settings($connection)['driver']);
+    }
+
+    /** @return array<string, mixed> */
+    public function settings(?string $connection = null): array
+    {
         $connection ??= config('x-api.default');
         if (! is_string($connection) || $connection === '') {
             throw new InvalidArgumentException('An API connection must be selected.');
@@ -22,6 +28,6 @@ final readonly class ConnectionResolver
             throw new InvalidArgumentException('The selected API connection is unavailable.');
         }
 
-        return $this->registry->get($settings['driver']);
+        return $settings;
     }
 }
