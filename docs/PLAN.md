@@ -1,0 +1,3 @@
+# x-api and Jetinno integration plan
+
+Build x-api driver discovery, named connections and a reusable merchant, machine and product registry. Extract the Jetinno routes, signatures, request/response translation and callbacks into x-api-jetinno. Bridge through x-change's existing machine-sale actions and preserve its authorization outbox, retry and legacy bindings. Freeze the selected connection per sale. Supply a non-destructive import of x-IoT registry records. Test the fixture-backed payment-to-dispensing lifecycle and local host adoption before release. Production deployment requires separate review.
