@@ -15,7 +15,7 @@ final class XApiServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/x-api.php', 'x-api');
         $this->app->singleton(DriverRegistry::class);
-        $this->app->bind(MachineRegistry::class, DatabaseMachineRegistry::class);
+        $this->app->bindIf(MachineRegistry::class, DatabaseMachineRegistry::class);
     }
 
     public function boot(): void
