@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 require_once __DIR__.'/../src/Contracts/MachineRegistry.php';
 require_once __DIR__.'/../src/Data/MachineProduct.php';
+require_once __DIR__.'/../src/Contracts/DeviceRegistry.php';
+require_once __DIR__.'/../src/Data/RegisteredDevice.php';
 require_once __DIR__.'/../src/Registry/DatabaseMachineRegistry.php';
 
 use Illuminate\Database\Capsule\Manager as Capsule;
@@ -28,5 +30,9 @@ final class DatabaseMachineRegistryTest extends TestCase
         self::assertNull($registry->findProduct('production', 'machine', 'coffee'));
         $db->table('x_api_products')->update(['is_active' => false]);
         self::assertNull($registry->findProduct('test', 'machine', 'coffee'));
+        self::assertSame('client', $registry->findActive('test', 'machine')?->partnerClientId);
+        self::assertNull($registry->findActive('production', 'machine'));
+        $db->table('x_api_machines')->update(['status' => 'disabled']);
+        self::assertNull($registry->findActive('test', 'machine'));
     }
 }
