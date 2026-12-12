@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../src/Contracts/MachineRegistry.php';
 require_once __DIR__.'/../src/Data/MachineProduct.php';
 require_once __DIR__.'/../src/Contracts/DeviceRegistry.php';
+require_once __DIR__.'/../src/Contracts/ManageDeviceRegistry.php';
 require_once __DIR__.'/../src/Data/RegisteredDevice.php';
 require_once __DIR__.'/../src/Registry/DatabaseMachineRegistry.php';
 

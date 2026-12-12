@@ -8,6 +8,7 @@ use Illuminate\Support\ServiceProvider;
 use LBHurtado\XApi\Console\ImportLegacyRegistryCommand;
 use LBHurtado\XApi\Contracts\DeviceRegistry;
 use LBHurtado\XApi\Contracts\MachineRegistry;
+use LBHurtado\XApi\Contracts\ManageDeviceRegistry;
 use LBHurtado\XApi\Registry\DatabaseMachineRegistry;
 
 final class XApiServiceProvider extends ServiceProvider
@@ -16,6 +17,7 @@ final class XApiServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/x-api.php', 'x-api');
         $this->app->singleton(DriverRegistry::class);
+        $this->app->bindIf(ManageDeviceRegistry::class, DatabaseMachineRegistry::class);
         $this->app->bindIf(DeviceRegistry::class, DatabaseMachineRegistry::class);
         $this->app->bindIf(MachineRegistry::class, DatabaseMachineRegistry::class);
     }
